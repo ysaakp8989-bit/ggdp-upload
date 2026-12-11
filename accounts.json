@@ -1,0 +1,9 @@
+{
+  "_설명": "부서(받은함 하위 폴더 이름) → 인스타 계정. 계정을 늘릴 때는 여기에 한 줄, 받은함에 폴더 하나, Actions 시크릿 하나만 더하면 된다.",
+  "accounts": {
+    "ggdp__tkd": {
+      "instagram_username": "ggdp__tkd",
+      "token_secret": "IG_TOKEN_GGDP_TKD"
+    }
+  }
+}

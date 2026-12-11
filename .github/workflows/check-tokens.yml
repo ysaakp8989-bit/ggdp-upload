@@ -1,0 +1,14 @@
+name: 토큰 확인
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 계정별 토큰 점검
+        env:
+          IG_TOKEN_GGDP_TKD: ${{ secrets.IG_TOKEN_GGDP_TKD }}
+        run: python3 scripts/check_tokens.py
