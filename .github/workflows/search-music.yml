@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          IG_TOKEN_GGDP_TKD: ${{ secrets.IG_TOKEN_GGDP_TKD }}  # 계정을 늘리면 여기에 한 줄 추가
           Q: ${{ inputs.query }}
           ACC: ${{ inputs.account }}
         run: python3 scripts/search_music.py "$ACC" "$Q"

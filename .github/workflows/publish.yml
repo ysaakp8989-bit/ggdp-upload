@@ -23,7 +23,7 @@ jobs:
       - name: 게시
         id: run
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          IG_TOKEN_GGDP_TKD: ${{ secrets.IG_TOKEN_GGDP_TKD }}  # 계정을 늘리면 여기에 한 줄 추가
           POST_ID: ${{ inputs.post_id }}
           DRY: ${{ inputs.dry_run }}
         run: |
