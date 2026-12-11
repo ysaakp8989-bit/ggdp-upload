@@ -1,0 +1,4 @@
+{
+  "_설명": "인스타 예약표. Claude가 완료된 카드만 여기에 넣는다. status: scheduled → published / failed. publish_at은 한국 시간(+09:00)으로 적는다.",
+  "posts": []
+}

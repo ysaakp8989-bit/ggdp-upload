@@ -1,0 +1,46 @@
+name: 인스타 게시
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "특정 항목만 (비우면 시각이 지난 항목 전부)"
+        required: false
+        default: ""
+      dry_run:
+        description: "시험만 (실제로 올리지 않음)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 게시
+        id: run
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          POST_ID: ${{ inputs.post_id }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set +e
+          args=()
+          [ -n "$POST_ID" ] && args+=(--id "$POST_ID")
+          [ "$DRY" = "true" ] && args+=(--dry-run)
+          python3 scripts/publish.py "${args[@]}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: 예약표 저장
+        run: |
+          if ! git diff --quiet queue.json; then
+            git config user.name "ggdp-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add queue.json
+            git commit -m "게시 결과 기록"
+            for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          fi
+      - name: 결과
+        run: exit ${{ steps.run.outputs.code }}

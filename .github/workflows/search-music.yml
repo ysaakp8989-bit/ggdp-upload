@@ -1,0 +1,22 @@
+name: 인스타 음악 검색
+on:
+  workflow_dispatch:
+    inputs:
+      account:
+        description: "계정 (accounts.json의 키)"
+        default: "ggdp__tkd"
+      query:
+        description: "검색어 (비우면 인기 음악)"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          Q: ${{ inputs.query }}
+          ACC: ${{ inputs.account }}
+        run: python3 scripts/search_music.py "$ACC" "$Q"

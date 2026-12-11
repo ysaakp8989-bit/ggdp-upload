@@ -4,12 +4,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ig_common import graph, find_ig_account, load_accounts  # noqa: E402
+from ig_common import graph, find_ig_account, load_accounts, token_for  # noqa: E402
 
 ok = True
 for key, acc in load_accounts().items():
     want = acc["instagram_username"]
-    token = os.environ.get(acc["token_secret"], "")
+    token = token_for(acc)
     if not token:
         print(f"[실패] {key}: 시크릿 {acc['token_secret']} 이 비어 있음")
         ok = False

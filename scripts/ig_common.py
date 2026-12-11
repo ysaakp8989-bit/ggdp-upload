@@ -6,7 +6,27 @@ import urllib.parse
 import urllib.request
 
 GRAPH = "https://graph.facebook.com/v23.0"
+REPO = os.environ.get("GITHUB_REPOSITORY", "ysaakp8989-bit/ggdp-upload")
+BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
+
+
+def raw_url(path):
+    if path.startswith("http"):
+        return path
+    return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{urllib.parse.quote(path)}"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def token_for(acc):
+    """계정의 토큰을 시크릿에서 읽는다. 워크플로가 SECRETS_JSON(전체 시크릿)을 넘기므로
+    계정을 늘릴 때 워크플로 파일을 고칠 필요가 없다."""
+    name = acc["token_secret"]
+    if os.environ.get(name):
+        return os.environ[name]
+    try:
+        return json.loads(os.environ.get("SECRETS_JSON", "{}")).get(name, "")
+    except ValueError:
+        return ""
 
 
 def load_accounts():
