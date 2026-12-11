@@ -45,8 +45,11 @@ def find_ig_account(token, username):
     for page in res.get("data", []):
         ig = page.get("instagram_business_account")
         if not ig:
+            seen.append(f"(페이지 '{page.get('name')}': 연결된 인스타 비즈니스 계정 없음)")
             continue
-        seen.append(ig.get("username"))
+        seen.append(f"페이지 '{page.get('name')}' → @{ig.get('username')}")
         if ig.get("username", "").lower() == username.lower():
             return ig["id"], seen
+    if not res.get("data"):
+        seen.append("(토큰으로 보이는 페이스북 페이지가 없음)")
     return None, seen
