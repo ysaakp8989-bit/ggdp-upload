@@ -1,4 +1,16 @@
 {
   "_설명": "인스타 예약표. Claude가 완료된 카드만 여기에 넣는다. status: scheduled → published / failed. publish_at은 한국 시간(+09:00)으로 적는다.",
-  "posts": []
+  "posts": [
+    {
+      "id": "v20261211_222448",
+      "account": "ggdp__tkd",
+      "video": "videos/v20261211_222448.mp4",
+      "caption": "오늘은 하체 운동 🦵\n하체운동, 오늘도 웃으면서 즐겁게!\n포항 국가대표태권도 하체 운동 시간\n\n(체험 수업과 상담은 DM 또는 010-4199-8009로 문의해 주세요.)\n\n경북 포항시 북구 새천년대로1020번길 12 우방신천지상가 국가대표태권도\n\n#포항태권도 #두호동태권도 #국가대표태권도",
+      "publish_at": "2026-12-11T23:23:00+09:00",
+      "share_to_feed": true,
+      "thumb": null,
+      "music": null,
+      "status": "scheduled"
+    }
+  ]
 }
