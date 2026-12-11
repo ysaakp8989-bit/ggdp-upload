@@ -8,6 +8,9 @@ on:
       query:
         description: "검색어 (비우면 인기 음악)"
         default: ""
+      download_ids:
+        description: "미리 듣기를 받을 audio_id (쉼표로)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -19,4 +22,11 @@ jobs:
           IG_TOKEN_GGDP_TKD: ${{ secrets.IG_TOKEN_GGDP_TKD }}  # 계정을 늘리면 여기에 한 줄 추가
           Q: ${{ inputs.query }}
           ACC: ${{ inputs.account }}
+          DOWNLOAD_IDS: ${{ inputs.download_ids }}
         run: python3 scripts/search_music.py "$ACC" "$Q"
+      - if: ${{ inputs.download_ids != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: previews/*.mp3
+          retention-days: 3
