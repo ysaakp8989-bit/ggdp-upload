@@ -27,3 +27,18 @@ for t in items[:25]:
         dst = f"previews/{t.get('audio_id')}.src"
         urllib.request.urlretrieve(t["download_url"], dst)
         os.system(f"ffmpeg -loglevel error -y -i {dst} -t 60 -c:a libmp3lame -b:a 128k previews/{t.get('audio_id')}.mp3 && rm {dst}")
+import urllib.request as _u
+for aid in want:
+    if os.path.exists(f"previews/{aid}.mp3"):
+        continue
+    try:
+        meta = graph("GET", aid, token, {"user_id": ig_id})
+        url = meta.get("download_url") or (meta.get("audio") or [{}])[0].get("download_url")
+        if not url:
+            print(f"{aid}: 미리 듣기 주소 없음 {str(meta)[:200]}")
+            continue
+        _u.urlretrieve(url, f"previews/{aid}.src")
+        os.system(f"ffmpeg -loglevel error -y -i previews/{aid}.src -t 60 -c:a libmp3lame -b:a 128k previews/{aid}.mp3 && rm previews/{aid}.src")
+        print(f"{aid}: 미리 듣기 받음")
+    except Exception as e:
+        print(f"{aid}: 실패 {e}")
