@@ -14,7 +14,7 @@ jobs:
   search:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - env:
           IG_TOKEN_GGDP_TKD: ${{ secrets.IG_TOKEN_GGDP_TKD }}  # 계정을 늘리면 여기에 한 줄 추가
           Q: ${{ inputs.query }}
