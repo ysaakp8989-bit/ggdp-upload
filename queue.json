@@ -52,9 +52,7 @@
       "share_to_feed": true,
       "thumb": null,
       "music": null,
-      "status": "failed",
-      "error": "Graph API 400: API access blocked.",
-      "failed_at": "2026-12-15T08:38:44+00:00"
+      "status": "scheduled"
     }
   ]
 }
