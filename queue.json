@@ -80,7 +80,10 @@
       "share_to_feed": true,
       "thumb": null,
       "music": null,
-      "status": "scheduled"
+      "status": "published",
+      "media_id": "17952573567361874",
+      "permalink": "https://www.instagram.com/reel/DhC_dw0BJGO/",
+      "published_at": "2026-12-17T10:44:20+00:00"
     }
   ]
 }
